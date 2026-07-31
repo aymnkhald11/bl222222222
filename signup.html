@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - BLACK HORSE</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="auth-card">
+        <a href="index.html" class="logo-link">
+            <img src="images/WhatsApp Image 2026-07-24 at 9.08.53 PM.jpeg" alt="Black Horse Logo">
+        </a>
+        <h1>إنشاء حساب جديد</h1>
+        <p class="subtitle">انضم لينا وابدأ مشروعك</p>
+
+        <div id="error-box"></div>
+
+        <form id="signup-form">
+            <div class="form-group">
+                <label for="name">الاسم</label>
+                <input type="text" id="name" placeholder="اكتب اسمك" required>
+            </div>
+            <div class="form-group">
+                <label for="email">البريد الالكتروني</label>
+                <input type="email" id="email" placeholder="example@email.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" placeholder="6 حروف على الأقل" required>
+            </div>
+            <button type="submit" class="auth-submit-btn">إنشاء حساب</button>
+        </form>
+
+        <p class="switch-link">عندك حساب بالفعل؟ <a href="login.html">تسجيل دخول</a></p>
+        <a href="index.html" class="back-home">← رجوع للصفحة الرئيسية</a>
+    </div>
+
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="JS/config.js"></script>
+    <script src="JS/auth.js"></script>
+</body>
+</html>

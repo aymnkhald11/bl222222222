@@ -1,0 +1,164 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Tahoma, sans-serif;
+}
+body{
+    background-color: rgb(2, 2, 30);
+}
+.teamsec{
+    width: 100%;
+    padding: 15px 0;
+    background-color: rgb(2, 2, 30);
+    text-align: center;
+    position: relative;
+}
+.teamsec h1{
+    color: white;
+    font-size: 34px;
+}
+.back-link{
+    position: absolute;
+    right: 20px;
+    top: 22px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 14px;
+}
+.back-link:hover{ color: #fff; }
+
+.s1{
+    width: 100%;
+    min-height: 100vh;
+    background-color: rgb(2, 2, 30);
+    padding: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.add-member-form{
+    width: 100%;
+    max-width: 900px;
+    background: rgba(124,58,237,0.08);
+    border: 1px solid rgba(124,58,237,0.4);
+    border-radius: 14px;
+    padding: 20px;
+}
+.add-member-form h2{
+    color: #fff;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+.add-member-form input{
+    width: calc(20% - 10px);
+    min-width: 150px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    color: #fff;
+    padding: 10px;
+    margin: 0 5px 10px 0;
+}
+.add-member-form button{
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border: none;
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+#add-member-error{
+    color: #ff8080;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.div1,.d{
+    width: 300px; min-height: 400px;
+    border: 2px solid rgb(108, 19, 192);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+.dimg1,.dimg2,.dimg3,.dimg4,.member-photo-dyn{
+    width: 130px;height: 130px;border-radius: 50%;border: 1px solid rgb(90, 12, 163);
+    background-size: cover; background-position:center;
+    background-color: rgba(124,58,237,0.15);
+    margin: 0 auto 15px;
+}
+.p1,.p2,.p3,.p4,.member-name-dyn{
+    color: rgba(255, 255, 255, 0.85);font-size: 20px;font-weight: bold;
+}
+.P11,.member-username-dyn{
+    color: rgba(255, 255, 255, 0.5);font-size: 14px;margin-bottom: 10px;
+}
+.stats-row{
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+.totalworks,.dmoney{
+    flex: 1;
+    height: 70px;
+    border: 2px solid rgb(89, 16, 157);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+.totalworks .num, .dmoney .num{
+    font-size: 22px; font-weight: bold; color: #a78bfa;
+}
+.totalworks .lbl, .dmoney .lbl{
+    font-size: 11px; color: rgba(255,255,255,0.5);
+}
+.p111{
+    color: rgba(255, 255, 255, 0.7);font-size: 15px;margin-top: 10px;
+}
+.member-actions{
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.member-actions button{
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    cursor: pointer;
+    font-size: 12px;
+}
+.member-actions button.danger{
+    border-color: rgba(239,68,68,0.5);
+    color: #ff8080;
+}
+
+@media (max-width: 900px){
+    .add-member-form input{
+        width: calc(50% - 10px);
+    }
+}
+@media (max-width: 600px){
+    .add-member-form input{
+        width: 100%;
+        margin: 0 0 10px 0;
+    }
+    .add-member-form button{
+        width: 100%;
+    }
+    .div1,.d{
+        width: 100%;
+        max-width: 340px;
+    }
+    .teamsec h1{ font-size: 26px; }
+    .back-link{ position: static; display: block; margin-bottom: 10px; }
+}

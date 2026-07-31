@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <link rel="stylesheet" href="css/sys.css">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>لوحة التحكم - BLACK HORSE</title>
+    </head>
+    <body>
+      <section class="secbar">
+        <div class="team-header" id="team-header">
+            <div class="member-photo" id="member-photo"></div>
+            <p class="member-welcome">أهلاً بيك 👋</p>
+            <p class="member-name" id="member-name">...</p>
+            <div class="member-stat">
+                <span id="member-success-count">0</span>
+                <span class="stat-label">عميل ناجح</span>
+            </div>
+            <button class="change-pass-btn" id="change-pass-btn">تغيير الباسورد</button>
+        </div>
+<ul class="list11">
+    <li><a href="#" data-section="clients">العملاء</a></li>
+    <li><a href="#" data-section="team" id="team-menu-item">team</a></li>
+    <li><a href="#" data-section="tasks">التاسكات</a></li>
+    <li><a href="#" data-section="ledger" id="ledger-menu-item">كشف حساب</a></li>
+    <li><a href="#" data-section="target">التارجت</a></li>
+</ul>
+<button class="logout-btn" id="logout-btn">تسجيل خروج</button>
+      </section>
+
+      <main class="main-content" id="main-content">
+        <p class="loading-msg">اختار قسم من القايمة عشان تبدأ</p>
+      </main>
+
+            <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="JS/config.js"></script>
+        <script src="JS/sys.js"></script>
+    </body>
+</html>

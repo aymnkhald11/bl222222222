@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isTeamMember() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/teamMembers/$(request.auth.uid));
+    }
+
+    function isOwner() {
+      return isTeamMember() &&
+        get(/databases/$(database)/documents/teamMembers/$(request.auth.uid)).data.role == 'owner';
+    }
+
+    // بيانات أعضاء الفريق (الاسم، اليوزر، الكاش، الصورة، الدور)
+    match /teamMembers/{uid} {
+      allow read: if isTeamMember();
+      allow create, update: if isOwner();
+      allow delete: if isOwner() && uid != request.auth.uid;
+    }
+
+    // خريطة يوزرنيم -> إيميل، لازم تتقرأ قبل ما اللوجين يحصل أصلاً
+    match /teamUsernames/{username} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // إعدادات عامة (زي الرقم السري لصفحة الفريق)، لصاحب الشركة بس
+    match /settings/{docId} {
+      allow read, write: if isOwner();
+    }
+
+    // حسابات العملاء العاديين (اللي بيعملوا Signup من الموقع)
+    match /customers/{uid} {
+      allow read, create, update: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // طلبات الخدمة: أي حد (حتى لو مسجلش دخول) يقدر يبعت طلب من صفحة الـ checkout
+    // لكن القراءة والتعديل (تغيير الحالة، تعيين مسؤول) للفريق بس
+    match /orders/{id} {
+      allow create: if request.resource.data.status == 'pending'
+                    && request.resource.data.customerName is string
+                    && request.resource.data.phone is string
+                    && request.resource.data.price is number;
+      allow read, update: if isTeamMember();
+    }
+
+    // رسائل التواصل: أي حد يقدر يبعت، والفريق بس يقرا/يرد
+    match /messages/{id} {
+      allow create: if request.resource.data.status == 'new'
+                    && request.resource.data.name is string
+                    && request.resource.data.details is string;
+      allow read, update: if isTeamMember();
+    }
+
+    // التاسكات: بتتعمل تلقائي من الطلب/الرسالة (public create) أو يدوي من الفريق،
+    // لكن القراءة والأخذ والتعديل والحذف للفريق بس
+    match /tasks/{id} {
+      allow create: if request.resource.data.status == 'available'
+                    && request.resource.data.clientPhone is string;
+      allow read, update, delete: if isTeamMember();
+    }
+
+    // كشف الحساب: لصاحب الشركة بس
+    match /ledgerEntries/{id} {
+      allow read, create, update, delete: if isOwner();
+    }
+
+    // التارجت (كروت حرة): أي عضو فريق
+    match /targets/{id} {
+      allow read, create, update, delete: if isTeamMember();
+    }
+  }
+}

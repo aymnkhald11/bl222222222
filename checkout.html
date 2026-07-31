@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الطلب - BLACK HORSE</title>
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+    <div class="checkout-wrapper">
+        <a href="index.html" class="back-home">← رجوع للصفحة الرئيسية</a>
+        <h1 class="page-title">إتمام الطلب</h1>
+
+        <!-- ملخص الطلب -->
+        <div class="summary-card">
+            <div class="row">
+                <span class="label">الخدمة</span>
+                <span id="summary-package">-</span>
+            </div>
+            <div class="row">
+                <span class="label">السعر التقريبي</span>
+                <span id="summary-price">-</span>
+            </div>
+            <div class="row">
+                <span class="label">الدفعة المقدمة (30%)</span>
+                <span id="summary-deposit">-</span>
+            </div>
+            <div class="row total">
+                <span class="label">المطلوب دفعه الآن</span>
+                <span id="summary-total">-</span>
+            </div>
+        </div>
+
+        <div id="order-form-section">
+            <!-- بيانات العميل -->
+            <div class="section-card">
+                <h2>بياناتك</h2>
+                <div class="form-group">
+                    <label for="cname">الاسم بالكامل</label>
+                    <input type="text" id="cname" placeholder="اكتب اسمك">
+                </div>
+                <div class="form-group">
+                    <label for="cphone">رقم الموبايل</label>
+                    <input type="tel" id="cphone" placeholder="01xxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label for="cemail">البريد الالكتروني</label>
+                    <input type="email" id="cemail" placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="cnotes">تفاصيل إضافية (اختياري)</label>
+                    <textarea id="cnotes" placeholder="أي تفاصيل عايز تضيفها عن مشروعك"></textarea>
+                </div>
+            </div>
+
+            <!-- طريقة الدفع -->
+            <div class="section-card">
+                <h2>اختار طريقة الدفع</h2>
+                <div class="payment-methods">
+                    <div class="payment-option" data-method="vodafone">
+                        <div class="icon">📱</div>
+                        <div class="name">فودافون كاش</div>
+                    </div>
+                    <div class="payment-option" data-method="instapay">
+                        <div class="icon">🏦</div>
+                        <div class="name">InstaPay</div>
+                    </div>
+                    <div class="payment-option" data-method="bank">
+                        <div class="icon">🏛️</div>
+                        <div class="name">تحويل بنكي</div>
+                    </div>
+                    <div class="payment-option disabled" data-method="card">
+                        <div class="icon">💳</div>
+                        <div class="name">بطاقة ائتمان</div>
+                        <div class="tag">قريباً</div>
+                    </div>
+                </div>
+
+                <div class="payment-details" id="details-vodafone">
+                    حوّل الدفعة المقدمة على رقم فودافون كاش: <b>01203066744</b><br>
+                    وبعد التحويل ابعتلنا صورة من الإيصال على واتساب لنفس الرقم.
+                </div>
+                <div class="payment-details" id="details-instapay">
+                    حوّل الدفعة المقدمة عن طريق InstaPay على: <b>@blackhorse</b><br>
+                    وبعد التحويل ابعتلنا صورة من الإيصال على الإيميل أو الواتساب.
+                </div>
+                <div class="payment-details" id="details-bank">
+                    اسم البنك: <b>سيتم إرساله لك بعد تأكيد الطلب</b><br>
+                    رقم الحساب: <b>سيتم التواصل معك لتزويدك بالتفاصيل</b>
+                </div>
+            </div>
+
+            <div id="error-box"></div>
+            <button class="confirm-btn" id="confirm-btn">تأكيد الطلب</button>
+        </div>
+
+        <!-- رسالة النجاح -->
+        <div class="success-box" id="success-box">
+            <div class="check">✅</div>
+            <h2>تم استلام طلبك بنجاح</h2>
+            <p>هنتواصل معاك خلال 24 ساعة لتأكيد التفاصيل والدفع.<br>شكراً لثقتك في BLACK HORSE.</p>
+            <div class="order-id" id="order-id"></div>
+        </div>
+    </div>
+
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="JS/config.js"></script>
+    <script src="JS/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Tahoma, sans-serif;
+}
+.secbar{
+    width: 220px;
+    height: 100vh;
+    border: 1px solid rgb(217, 193, 240);
+    position: fixed;
+    top: 0; right: 0;
+    background-color: rgb(1, 1, 35);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+body{
+    background-color: rgb(1, 1, 35);
+    color: #fff;
+}
+.list11{
+    list-style: none;
+}
+.list11 li{
+    margin-top: 15px;
+}
+.list11 li a{
+    display: block;
+    color: white;
+    text-decoration: none;font-size: 19px;
+    padding: 12px 20px;
+    border-right: 3px solid transparent;
+}
+.list11 li a:hover, .list11 li a.active{
+    color: #a78bfa;
+    background: rgba(124,58,237,0.1);
+    border-right-color: #7c3aed;
+}
+
+/* هيدر عضو الفريق */
+.team-header{
+    padding: 28px 15px 22px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    background: radial-gradient(circle at top, rgba(124,58,237,0.15), transparent 70%);
+}
+.member-photo{
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    background-color: rgba(124,58,237,0.2);
+    background-size: cover;
+    background-position: center;
+    margin: 0 auto 12px;
+    border: 3px solid transparent;
+    background-image: linear-gradient(#1a1a2e, #1a1a2e), linear-gradient(135deg, #a78bfa, #7c3aed, #f472b6);
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+    box-shadow: 0 0 18px rgba(167,139,250,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+    position: relative;
+}
+.member-welcome{
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+.member-name{
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #fff, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.member-stat{
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.4);
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #a78bfa;
+}
+.member-stat .stat-label{
+    display: block;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    font-weight: normal;
+}
+.change-pass-btn{
+    margin-top: 12px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.change-pass-btn:hover{ border-color: #a78bfa; color: #a78bfa; }
+
+.logout-btn{
+    margin: 15px auto 25px;
+    width: 85%;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid rgba(255,100,100,0.5);
+    color: #ff8080;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.logout-btn:hover{
+    background: rgba(255,100,100,0.1);
+}
+
+/* المحتوى الرئيسي */
+.main-content{
+    margin-right: 220px;
+    padding: 30px;
+    min-height: 100vh;
+}
+.loading-msg{
+    color: rgba(255,255,255,0.4);
+    font-size: 18px;
+    text-align: center;
+    margin-top: 100px;
+}
+.section-title{
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+/* تابات */
+.tabs{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.tab-btn{
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.03);
+    color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+}
+.tab-btn.active{
+    background: #7c3aed;
+    border-color: #7c3aed;
+}
+
+/* كروت عامة */
+#clients-body, #tasks-body{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+.data-card{
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+#clients-body .data-card, #tasks-body .data-card{
+    margin-bottom: 0;
+}
+.data-card:hover{
+    border-color: rgba(124,58,237,0.45);
+    background: rgba(255,255,255,0.05);
+    transform: translateY(-2px);
+}
+.data-card .row{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+.data-card .row .label{
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+}
+.data-card .row .value{
+    color: #fff;
+    font-size: 15px;
+}
+.badge{
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+.badge.pending{ background: rgba(255,193,7,0.2); color: #ffc107; }
+.badge.in_progress{ background: rgba(59,130,246,0.2); color: #3b82f6; }
+.badge.success{ background: rgba(34,197,94,0.2); color: #22c55e; }
+.badge.cancelled{ background: rgba(239,68,68,0.2); color: #ef4444; }
+.badge.new{ background: rgba(168,85,247,0.2); color: #a855f7; }
+.badge.read{ background: rgba(148,163,184,0.2); color: #94a3b8; }
+.badge.available{ background: rgba(59,130,246,0.2); color: #3b82f6; }
+.badge.taken{ background: rgba(234,179,8,0.2); color: #eab308; }
+.badge.won{ background: rgba(34,197,94,0.2); color: #22c55e; }
+.badge.lost{ background: rgba(239,68,68,0.2); color: #ef4444; }
+
+/* الليدر بورد */
+.leaderboard-box{
+    background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(244,114,182,0.08));
+    border: 1px solid rgba(124,58,237,0.35);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 22px;
+}
+.leaderboard-box h3{
+    font-size: 15px;
+    color: #c4b5fd;
+    margin-bottom: 12px;
+}
+.leaderboard-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 8px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    background: rgba(255,255,255,0.03);
+}
+.leaderboard-row.me{
+    background: rgba(124,58,237,0.2);
+    border: 1px solid rgba(167,139,250,0.5);
+}
+.leaderboard-rank{
+    font-weight: 800;
+    width: 26px;
+    color: #a78bfa;
+}
+.leaderboard-name{
+    flex: 1;
+    text-align: right;
+    padding: 0 10px;
+    font-size: 14px;
+}
+.leaderboard-name small{
+    display: block;
+    color: rgba(255,255,255,0.45);
+    font-size: 11px;
+}
+.leaderboard-score{
+    font-weight: 800;
+    font-size: 16px;
+    color: #f472b6;
+}
+
+.pool-btn.take{
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff; border: none;
+}
+.pool-btn.release{
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.8);
+}
+.pool-btn.won{ background: rgba(34,197,94,0.15); border: 1px solid #22c55e; color: #22c55e; }
+.pool-btn.lost{ background: rgba(239,68,68,0.15); border: 1px solid #ef4444; color: #ef4444; }
+.source-tag{
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.6);
+}
+
+.card-actions{
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+.card-actions select, .card-actions button{
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    cursor: pointer;
+    font-size: 13px;
+}
+.card-actions button.primary{
+    background: #7c3aed;
+    border-color: #7c3aed;
+}
+
+/* فورمات الإضافة */
+.add-form{
+    background: rgba(124,58,237,0.06);
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+.add-form input, .add-form select, .add-form textarea{
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    color: #fff;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+.add-form button{
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border: none;
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* كشف حساب */
+.ledger-balance{
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #a78bfa;
+}
+.ledger-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.ledger-row .amount.income{ color: #22c55e; }
+.ledger-row .amount.expense{ color: #ef4444; }
+
+/* تاسكات */
+.task-notes{
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(255,255,255,0.15);
+}
+.task-note{
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+.add-note-row{
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+.add-note-row input{
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    color: #fff;
+    padding: 8px;
+}
+.add-note-row button{
+    background: #7c3aed;
+    border: none;
+    color: #fff;
+    width: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* التارجت */
+.add-form-btn{
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border: none;
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+.target-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+.target-card{
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.target-title-input{
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    color: #a78bfa;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 6px 2px;
+}
+.target-title-input:focus{ outline: none; border-bottom-color: #7c3aed; }
+.target-content-input{
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    color: #fff;
+    padding: 10px;
+    min-height: 120px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+}
+.target-card .card-actions button.danger{
+    color: #ff8080;
+    border-color: rgba(255,100,100,0.4);
+}
+.target-saved-msg{
+    color: #22c55e;
+    font-size: 13px;
+    min-height: 16px;
+}
+
+@media (max-width: 768px){
+    .secbar{ width: 100%; height: auto; position: relative; }
+    .main-content{ margin-right: 0; padding: 15px; }
+    .data-card .row{ flex-direction: column; gap: 3px; }
+    .card-actions{ flex-direction: column; align-items: stretch; }
+    .card-actions select, .card-actions button{ width: 100%; }
+    .tabs{ flex-wrap: wrap; }
+    .tab-btn{ flex: 1; min-width: 130px; }
+}
+@media (max-width: 480px){
+    .section-title{ font-size: 21px; }
+    .member-photo{ width: 60px; height: 60px; }
+    .ledger-balance{ font-size: 19px; }
+    .add-form input, .add-form select, .add-form button{ font-size: 13px; }
+}

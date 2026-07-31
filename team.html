@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="css/team.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>الفريق - BLACK HORSE</title>
+</head>
+<body>
+    <section class="teamsec">
+        <a href="sys.html" class="back-link">← رجوع للوحة التحكم</a>
+        <h1>my team</h1>
+    </section>
+
+    <section class="s1">
+        <div class="add-member-form" id="add-member-form">
+            <h2>إضافة عضو جديد</h2>
+            <input type="text" id="new-name" placeholder="الاسم">
+            <input type="text" id="new-username" placeholder="اليوزر (بالإنجليزي)">
+            <input type="text" id="new-password" placeholder="الباسورد">
+            <input type="text" id="new-cash" placeholder="رقم الكاش">
+            <input type="text" id="new-photo" placeholder="رابط الصورة (اختياري)">
+            <button id="add-member-btn">إضافة</button>
+            <p id="add-member-error"></p>
+        </div>
+
+        <div id="members-container">جاري التحميل...</div>
+    </section>
+
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="JS/config.js"></script>
+    <script src="JS/team.js"></script>
+</body>
+</html>

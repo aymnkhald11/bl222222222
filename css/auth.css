@@ -1,0 +1,149 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: rgb(4, 4, 23);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, Tahoma, sans-serif;
+  padding: 20px;
+}
+
+.auth-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 30px rgba(124, 58, 237, 0.15);
+}
+
+.auth-card .logo-link {
+  display: block;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.auth-card .logo-link img {
+  width: 70px;
+  border-radius: 10px;
+}
+
+.auth-card h1 {
+  color: #fff;
+  font-size: 26px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.auth-card p.subtitle {
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 15px;
+  margin-bottom: 6px;
+  text-align: right;
+}
+
+.form-group input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #fff;
+  padding: 12px;
+  font-size: 15px;
+  outline: none;
+  text-align: right;
+}
+
+.form-group input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.3);
+}
+
+#error-box {
+  color: #ff6b6b;
+  font-size: 14px;
+  text-align: center;
+  min-height: 18px;
+  margin-bottom: 10px;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  transition: opacity 0.3s ease;
+}
+
+.auth-submit-btn:hover {
+  opacity: 0.9;
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.switch-link {
+  text-align: center;
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+.switch-link a {
+  color: #a78bfa;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.switch-link a:hover {
+  text-decoration: underline;
+}
+
+.back-home {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.back-home:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* تجاوب */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 25px;
+  }
+  .auth-card h1 {
+    font-size: 22px;
+  }
+}
